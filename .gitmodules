@@ -1,8 +1,8 @@
 [submodule "StarForce/Shefu"]
 	path = StarForce/Shefu
-	url = git@github.com:young40/SheFu.git
+	url = https://github.com/young40/SheFu.git
 	branch = runtime
 [submodule "StarForce/addons"]
 	path = StarForce/addons
-	url = git@github.com:young40/SheFu.git
+	url = https://github.com/young40/SheFu.git
 	branch = addons
