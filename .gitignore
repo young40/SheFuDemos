@@ -1,0 +1,53 @@
+# ===== SheFuDemos — 多 demo 仓库 =====
+# 每个 demo 是一个独立的 Godot 工程，放在各自的顶层子目录（如 StarForce/）。
+
+# Godot 4 工程缓存（含 .import 元数据）
+**/.godot/
+**/.mono/
+**/mono_crash.*.json
+**/mono_crash.*.blob
+
+# Godot 自动生成的 C# 工程文件（首次打开 project.godot 时重新生成）
+**/*.csproj
+**/*.csproj.user
+**/*.sln
+**/*.sln.DotSettings
+**/*.userprefs
+# 但手写的工程文件要入库（若将来在 demo 里放独立构建工程）
+!**/src/**/*.csproj
+!**/tests/**/*.csproj
+!**/tools/**/*.csproj
+
+# .NET 构建产物
+**/bin/
+**/obj/
+**/TestResults/
+
+# MCP / 调试临时产物
+**/.mcp/
+**/.mcp_*.gd
+**/mcp_screenshot.png
+**/mcp_scratch.tscn
+
+# 导出产物
+**/Export/
+**/export.cfg
+**/export_presets.cfg
+**/build/
+
+# 编辑器 / IDE
+**/.vs/
+**/.idea/
+**/*.suo
+**/*.user
+**/*.DotSettings.user
+
+# OS / 杂项
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地私密配置
+**/*.local.godot
+**/secrets.env

@@ -1,0 +1,15 @@
+[remap]
+
+importer="text_file"
+type="TextFile"
+uid="uid://b00000000000a"
+path="res://.godot/imported/Aircraft.txt-00000000000000000000000000000000.textfile"
+
+[deps]
+
+source_file="res://GameMain/DataTables/Aircraft.txt"
+dest_files=["res://.godot/imported/Aircraft.txt-00000000000000000000000000000000.textfile"]
+
+[params]
+
+compress=false

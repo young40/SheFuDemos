@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7commonbtn01"]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/UI/CommonButton.cs" id="1_script"]
+
+[node name="CommonButton" type="Button"]
+layout_mode = 3
+text = "Button"
+script = ExtResource("1_script")

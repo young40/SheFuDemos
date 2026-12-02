@@ -1,0 +1,117 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/UI/UIFormAbout.cs" id="1"]
+[ext_resource type="Script" path="res://GameMain/Scripts/UI/UIFormAboutLogic.cs" id="2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 44
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font_size = 26
+
+[node name="UIFormAbout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1")
+
+[node name="UIFormAboutLogic" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Background" type="ColorRect" parent="UIFormAboutLogic"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.85)
+
+[node name="ContentMask" type="Control" parent="UIFormAboutLogic"]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 120.0
+offset_right = 680.0
+offset_bottom = 1100.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Content" type="VBoxContainer" parent="UIFormAboutLogic/ContentMask"]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 980.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="TitleLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_title")
+text = "STAR FORCE"
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "Version"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "Game Framework Demo Program"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroductionLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "Game Framework Introduction"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SummaryLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "Game Summary"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WebsiteLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "https://gameframework.cn/"
+horizontal_alignment = 1
+
+[node name="CreditsLabel" type="Label" parent="UIFormAboutLogic/ContentMask/Content"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_body")
+text = "Powered by Shefu Game Framework for Godot"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ReturnButton" type="Button" parent="UIFormAboutLogic"]
+layout_mode = 1
+offset_left = 260.0
+offset_top = 1140.0
+offset_right = 460.0
+offset_bottom = 1200.0
+theme_override_font_sizes/font_size = 28
+text = "Return"

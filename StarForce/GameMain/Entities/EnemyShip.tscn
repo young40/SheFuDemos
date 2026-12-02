@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://olh3crdn1y"]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityLogic/Aircraft.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/vehicle_enemyShip.glb" id="2_mesh"]
+
+[sub_resource type="SphereShape3D" id="Shape_1"]
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.6, 0.3, 0.9, 1)
+
+[node name="EnemyShip" type="Node3D"]
+script = ExtResource("1_script")
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Collision" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("Shape_1")
+
+[node name="Model" parent="." instance=ExtResource("2_mesh")]

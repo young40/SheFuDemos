@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://512aolv1ee"]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityLogic/Armor.cs" id="1_script"]
+
+[node name="Armor" type="Node3D"]
+script = ExtResource("1_script")

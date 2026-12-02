@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    TEMPORARY — remove once ADR-0010 (editor extension in GDScript) is implemented.
+
+    Why this file exists:
+
+    Godot 4.7.2 registers C# script types by reading the generated
+    [assembly: AssemblyHasScripts(ScriptTypes = [ ... ])] attribute. Instantiating that attribute
+    resolves *every* type in the array, and Shefu.Editor.ShefuToolsPlugin derives from EditorPlugin,
+    which lives in GodotSharpEditor.dll — an assembly the player process never provides (only the
+    editor does). The resulting TypeLoadException aborts ScriptManagerBridge.LookupScriptsInAssembly,
+    so no C# script is registered at all and both autoloads fail with
+    "does not inherit from 'Node'".
+
+    Excluding the addon sources from the game assembly removes every editor-only type from
+    Shefu.dll, which restores running the project. The addon itself is disabled in project.godot
+    ([editor_plugins]) for the same reason. See docs/ADR/ADR-0010-editor-extension-gdscript.md.
+
+    Note: this belongs in Directory.Build.targets, not Directory.Build.props — MSBuild's default
+    Compile glob does not exist yet when .props files are imported, so a Remove there is a no-op.
+  -->
+  <ItemGroup>
+    <Compile Remove="addons/**/*.cs" />
+  </ItemGroup>
+</Project>

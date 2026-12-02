@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- L1 的 Utility.Converter 用指针做类型转换，需要 unsafe。
+         放在这里而不是 Shefu.csproj：Godot 会在 "Create C# Solution" 时重写 csproj。 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=4 uid="uid://qcx8i4rk40"]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityLogic/Thruster.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_jet_flare_dff.png" id="2_tex_flare"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_jet_core_dff.png" id="3_tex_core"]
+
+[sub_resource type="SphereShape3D" id="Shape_1"]
+radius = 0.3
+
+[sub_resource type="Gradient" id="Grad_jet"]
+offsets = PackedFloat32Array(0, 0.053, 0.759, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_jet"]
+gradient = SubResource("Grad_jet")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_flare"]
+emission_shape = 0
+direction = Vector3(0, 0, -1)
+spread = 18.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_min = 0.3846
+scale_max = 1.0
+gravity = Vector3(0, 0, 0)
+explosiveness = 0.0
+color = Color(1, 0.765, 0.529, 1)
+color_ramp = SubResource("Ramp_jet")
+
+[sub_resource type="StandardMaterial3D" id="Mat_flare"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_color = Color(0.176, 0.176, 0.176, 0.502)
+albedo_texture = ExtResource("2_tex_flare")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="Mesh_flare"]
+size = Vector2(1.3, 1.3)
+material = SubResource("Mat_flare")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_core"]
+emission_shape = 0
+direction = Vector3(0, 0, -1)
+spread = 8.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_min = 0.5
+scale_max = 1.0
+gravity = Vector3(0, 0, 0)
+explosiveness = 0.0
+color = Color(1, 0.765, 0.529, 1)
+color_ramp = SubResource("Ramp_jet")
+
+[sub_resource type="StandardMaterial3D" id="Mat_core"]
+shading_mode = 0
+blend_mode = 1
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+albedo_texture = ExtResource("3_tex_core")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="Mesh_core"]
+size = Vector2(1.0, 1.0)
+material = SubResource("Mat_core")
+
+[node name="EngineFire" type="Node3D"]
+script = ExtResource("1_script")
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Collision" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("Shape_1")
+
+[node name="JetFlare" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-1, -1, -1.5, 2, 2, 3)
+position = Vector3(0, 0, -0.348)
+amount = 8
+lifetime = 0.81
+fixed_fps = 30
+local_coords = true
+emitting = true
+process_material = SubResource("PM_flare")
+draw_pass_1 = SubResource("Mesh_flare")
+
+[node name="JetCore" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-1, -1, -1.5, 2, 2, 3)
+position = Vector3(0.0065, 0, -0.409)
+amount = 3
+lifetime = 0.26
+fixed_fps = 30
+local_coords = true
+emitting = true
+process_material = SubResource("PM_core")
+draw_pass_1 = SubResource("Mesh_core")

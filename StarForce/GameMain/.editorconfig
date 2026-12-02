@@ -1,0 +1,40 @@
+# Analyzer tuning for the L3 GameMain demo sources (StarForce/GameMain).
+#
+# Like the L1 Core and L2 Runtime sources, the demo is a faithful port of
+# GameFramework's StarForce example. Its public API shape and idioms are
+# intentionally preserved (public data-row fields, Utility.Text.Format calls,
+# upstream's instance method shapes, Godot signal-handler delegates), so the
+# style/globalization rules that conflict with that parity are disabled here
+# rather than "fixed" in the port.
+#
+# The repo-root .editorconfig (root = true) still supplies charset / indentation
+# defaults; this file only adjusts the CA severities for the demo subtree.
+#
+# Everything else stays at the default severity, and the Shefu.Runtime build runs
+# with TreatWarningsAsErrors, so new real issues still break the build.
+
+[*.cs]
+
+# CA1305: Specify IFormatProvider — demo data-row parsing and UI strings use
+#         int.Parse / float.Parse / string.Format with the current culture,
+#         mirroring the upstream StarForce demo.
+dotnet_diagnostic.CA1305.severity = none
+
+# CA1805: Do not initialize unnecessarily — explicit `= null` field initialisers
+#         preserved from the original source.
+dotnet_diagnostic.CA1805.severity = none
+
+# CA1822: Member can be marked static — upstream instance method shapes
+#         (e.g. DR* GeneratePropertyArray) kept for parity.
+dotnet_diagnostic.CA1822.severity = none
+
+# CA1051: Do not declare visible instance fields — the data-row (DR*) classes
+#         expose public fields exactly as the upstream StarForce demo does.
+dotnet_diagnostic.CA1051.severity = none
+
+# CA1711: Identifiers should not have incorrect suffix — the Godot [Signal]
+#         handler delegates (e.g. HoverEventHandler) use the *EventHandler
+#         suffix with a parameterless signature, which the .NET rule flags
+#         because it does not match the (object, EventArgs) pattern. This is the
+#         correct Godot signal-delegate convention, so the rule is disabled.
+dotnet_diagnostic.CA1711.severity = none

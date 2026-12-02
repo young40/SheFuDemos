@@ -1,0 +1,181 @@
+[gd_scene load_steps=18 format=4 uid="uid://o3zglh125h"]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityLogic/Effect.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_spark_large_dff.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_flash_dff.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_shockwave_dff.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/part_spark_small_dff.png" id="5_tex"]
+
+[sub_resource type="Gradient" id="Grad_fade"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Grad_trail"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.694, 0, 1, 1, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_fade"]
+gradient = SubResource("Grad_fade")
+
+[sub_resource type="GradientTexture1D" id="Ramp_trail"]
+gradient = SubResource("Grad_trail")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_glow"]
+emission_shape = 0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_min = 5.0
+scale_max = 5.0
+gravity = Vector3(0, 0, 0)
+explosiveness = 1.0
+color_ramp = SubResource("Ramp_fade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_texture = ExtResource("3_tex")
+albedo_color = Color(1, 1, 1, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="Mesh_glow"]
+size = Vector2(1, 1)
+material = SubResource("Mat_glow")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_debris"]
+emission_shape = 1
+emission_sphere_radius = 0.01
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.7
+scale_min = 0.1
+scale_max = 0.3
+gravity = Vector3(0, 0, 0)
+explosiveness = 1.0
+color_ramp = SubResource("Ramp_fade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_debris"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_texture = ExtResource("2_tex")
+albedo_color = Color(1, 1, 1, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="Mesh_debris"]
+size = Vector2(1, 1)
+material = SubResource("Mat_debris")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_trail"]
+emission_shape = 1
+emission_sphere_radius = 0.01
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_min = 0.05
+scale_max = 0.2
+lifetime = 0.68
+gravity = Vector3(0, 0, 0)
+explosiveness = 0.0
+color_ramp = SubResource("Ramp_trail")
+
+[sub_resource type="StandardMaterial3D" id="Mat_trail"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_texture = ExtResource("5_tex")
+albedo_color = Color(1, 1, 1, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="Mesh_trail"]
+size = Vector2(1, 1)
+material = SubResource("Mat_trail")
+
+[sub_resource type="StandardMaterial3D" id="Mat_shock"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_texture = ExtResource("4_tex")
+albedo_color = Color(1, 1, 1, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="Mesh_shock"]
+size = Vector2(1.5, 1.5)
+material = SubResource("Mat_shock")
+
+[sub_resource type="Gradient" id="Grad_shock"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.698, 0.859, 0.89, 1, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Curve_shock_grow"]
+_data = [Vector2(0, 0.15), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="Ramp_shock_grow"]
+curve = SubResource("Curve_shock_grow")
+
+[sub_resource type="ParticleProcessMaterial" id="PM_shock"]
+emission_shape = 0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_min = 1.0
+scale_max = 1.0
+scale_curve = SubResource("Ramp_shock_grow")
+gravity = Vector3(0, 0, 0)
+explosiveness = 1.0
+color_ramp = SubResource("Grad_shock")
+
+[node name="Explosion03" type="Node3D"]
+script = ExtResource("1_script")
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Glow" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+amount = 1
+lifetime = 0.12
+fixed_fps = 30
+one_shot = true
+explosiveness = 1.0
+emitting = true
+process_material = SubResource("PM_glow")
+draw_pass_1 = SubResource("Mesh_glow")
+
+[node name="Debris" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+amount = 50
+lifetime = 1.0
+lifetime_randomness = 0.8
+fixed_fps = 30
+one_shot = true
+explosiveness = 1.0
+emitting = true
+process_material = SubResource("PM_debris")
+draw_pass_1 = SubResource("Mesh_debris")
+
+[node name="SparkTrails" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+amount = 10
+lifetime = 0.68
+fixed_fps = 30
+one_shot = true
+explosiveness = 0.0
+emitting = true
+process_material = SubResource("PM_trail")
+draw_pass_1 = SubResource("Mesh_trail")
+
+[node name="Shockwave" type="GPUParticles3D" parent="."]
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+amount = 1
+lifetime = 0.38
+fixed_fps = 30
+one_shot = true
+explosiveness = 1.0
+emitting = true
+process_material = SubResource("PM_shock")
+draw_pass_1 = SubResource("Mesh_shock")

@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=4]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Scene/ScrollableBackground.cs" id="1"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Scene/HideByBoundary.cs" id="2"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/tile_nebula_green_dff.jpg" id="3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_visible"]
+size = Vector3(11, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
+size = Vector3(9, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enemy"]
+size = Vector3(10, 1, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_background"]
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_background"]
+shading_mode = 0
+albedo_texture = ExtResource("3")
+texture_repeat = 1
+uv1_scale = Vector2(26.6667, 26.6667)
+
+[node name="ScrollableBackground" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Background" type="Node3D" parent="."]
+position = Vector3(0, -10, 0)
+
+[node name="BackgroundQuad" type="MeshInstance3D" parent="Background"]
+mesh = SubResource("PlaneMesh_background")
+surface_material_override/0 = SubResource("StandardMaterial3D_background")
+
+[node name="VisibleBoundary" type="Area3D" parent="."]
+position = Vector3(0, 0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibleBoundary"]
+shape = SubResource("BoxShape3D_visible")
+
+[node name="HideByBoundary" type="Node" parent="VisibleBoundary"]
+script = ExtResource("2")
+
+[node name="PlayerMoveBoundary" type="Area3D" parent="."]
+position = Vector3(0, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerMoveBoundary"]
+shape = SubResource("BoxShape3D_player")
+
+[node name="EnemySpawnBoundary" type="Area3D" parent="."]
+position = Vector3(0, 0, 9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemySpawnBoundary"]
+shape = SubResource("BoxShape3D_enemy")
