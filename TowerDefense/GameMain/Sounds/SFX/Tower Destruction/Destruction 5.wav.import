@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bnyshdu5luf2i"
+path="res://.godot/imported/Destruction 5.wav-16aac5f9af621f2cf74dfca03c77142a.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/Tower Destruction/Destruction 5.wav"
+dest_files=["res://.godot/imported/Destruction 5.wav-16aac5f9af621f2cf74dfca03c77142a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

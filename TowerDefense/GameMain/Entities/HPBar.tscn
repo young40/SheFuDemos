@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityHPBar.cs" id="1"]
+[ext_resource type="Texture2D" path="res://GameMain/Textures/UI/SinglePlacementTileFilled.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="MatGreen"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.1586208, 1, 0, 1)
+albedo_texture = ExtResource("2")
+
+[sub_resource type="StandardMaterial3D" id="MatRed"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.7529412, 0, 0, 0.7529412)
+
+[sub_resource type="QuadMesh" id="QuadGreen"]
+size = Vector2(1, 1)
+
+[sub_resource type="QuadMesh" id="QuadRed"]
+size = Vector2(1, 1)
+
+[node name="HPBar" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Root" type="Node3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 0.181, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="GreenAnchor" type="Node3D" parent="Root"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Green" type="MeshInstance3D" parent="Root/GreenAnchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("QuadGreen")
+surface_material_override/0 = SubResource("MatGreen")
+
+[node name="RedAnchor" type="Node3D" parent="Root"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Red" type="MeshInstance3D" parent="Root/RedAnchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("QuadRed")
+surface_material_override/0 = SubResource("MatRed")

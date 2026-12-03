@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Menu/IntervalParticleSystemPlayer.cs" id="1"]
+[ext_resource type="ParticleProcessMaterial" path="res://GameMain/Entities/Pfx/PMain.tres" id="2"]
+[ext_resource type="StandardMaterial3D" path="res://GameMain/Entities/Pfx/MatLightning.tres" id="4"]
+[ext_resource type="ParticleProcessMaterial" path="res://GameMain/Entities/Pfx/PGlowMain.tres" id="5"]
+[ext_resource type="QuadMesh" path="res://GameMain/Entities/Pfx/QuadCentered.tres" id="6"]
+[ext_resource type="StandardMaterial3D" path="res://GameMain/Entities/Pfx/MatGlow.tres" id="7"]
+
+[node name="EnergyPylonPfx" type="Node3D"]
+script = ExtResource("1")
+IntervalSeconds = 0.0
+PlayOnReady = false
+
+[node name="EneryPylon_PFX" type="GPUParticles3D" parent="." groups=[ "pivot_quad" ]]
+emitting = false
+cast_shadow = 0
+amount = 6
+lifetime = 1.25
+one_shot = true
+explosiveness = 0.92
+process_material = ExtResource("2")
+material_override = ExtResource("4")
+
+[node name="GlowFx" type="GPUParticles3D" parent="."]
+emitting = false
+cast_shadow = 0
+amount = 10
+lifetime = 1.0
+one_shot = true
+process_material = ExtResource("5")
+draw_pass_1 = ExtResource("6")
+material_override = ExtResource("7")

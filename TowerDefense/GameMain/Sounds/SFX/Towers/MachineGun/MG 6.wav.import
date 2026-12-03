@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djb0g7e4js1h1"
+path="res://.godot/imported/MG 6.wav-e2dac455e54fa54c3fc7e38f564a8b2c.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/Towers/MachineGun/MG 6.wav"
+dest_files=["res://.godot/imported/MG 6.wav-e2dac455e54fa54c3fc7e38f564a8b2c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

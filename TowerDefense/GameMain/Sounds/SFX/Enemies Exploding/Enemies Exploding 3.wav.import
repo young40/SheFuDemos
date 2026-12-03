@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cx7wekcqmi3p4"
+path="res://.godot/imported/Enemies Exploding 3.wav-fc3d41a94877ae86a1d5aa1c6d3f2457.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/Enemies Exploding/Enemies Exploding 3.wav"
+dest_files=["res://.godot/imported/Enemies Exploding 3.wav-fc3d41a94877ae86a1d5aa1c6d3f2457.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

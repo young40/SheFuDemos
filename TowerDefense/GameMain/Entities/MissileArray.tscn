@@ -1,0 +1,16 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Entity/EntityMissileArray.cs" id="1"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Tower/Attacker.cs" id="2"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Tower/Targetter.cs" id="3"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/SuperTower_Base.glb" id="4"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/SuperTower_Turret.glb" id="5"]
+
+[node name="MissileArray" type="Node3D"]
+script = ExtResource("1")
+[node name="Base" parent="." instance=ExtResource("4")]
+[node name="Turret" parent="." instance=ExtResource("5")]
+[node name="Attacker" type="Node3D" parent="."]
+script = ExtResource("2")
+[node name="Targetter" type="Node3D" parent="."]
+script = ExtResource("3")

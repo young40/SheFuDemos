@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://so8605wny57m"
+path="res://.godot/imported/TD EMP Idle.wav-25894c8113e3162afe3de0862514718a.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/UI/TD EMP Idle.wav"
+dest_files=["res://.godot/imported/TD EMP Idle.wav-25894c8113e3162afe3de0862514718a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

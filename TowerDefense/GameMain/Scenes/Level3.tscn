@@ -1,0 +1,166 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://GameMain/Scripts/Scene/GameMainRoot.cs" id="1"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Level/LevelManager.cs" id="2"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Level/LevelPath.cs" id="3"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Camera/CameraInput.cs" id="4"]
+[ext_resource type="Script" path="res://GameMain/Scripts/PlacementArea/PlacementArea.cs" id="5"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/Enviro_Level_3.glb" id="6"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/Enviro_Level_3_COL.glb" id="7"]
+[ext_resource type="PackedScene" path="res://GameMain/Meshes/HeadQuarters.glb" id="8"]
+[ext_resource type="Script" path="res://GameMain/Scripts/Level/EndHexMarker.cs" id="9"]
+
+[sub_resource type="StandardMaterial3D" id="MatGround"]
+albedo_color = Color(0.42, 0.55, 0.40, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatPath"]
+albedo_color = Color(0.48, 0.42, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatBase"]
+albedo_color = Color(0.35, 0.62, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatEnv3"]
+albedo_color = Color(0.528, 0.4766, 0.4058, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatRoad3"]
+albedo_color = Color(0.228, 0.1893, 0.1361, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.48, 0.62, 0.78, 1)
+sky_horizon_color = Color(0.70, 0.76, 0.82, 1)
+ground_bottom_color = Color(0.40, 0.48, 0.42, 1)
+ground_horizon_color = Color(0.70, 0.76, 0.82, 1)
+
+[sub_resource type="Sky" id="Sky1"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env1"]
+background_mode = 2
+sky = SubResource("Sky1")
+ambient_light_source = 2
+ambient_light_color = Color(0.28, 0.28, 0.28, 1)
+tonemap_mode = 0
+
+[node name="Level3" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9365, 0.236, -0.2595, -0.0498, 0.6428, 0.7644, 0.3472, 0.7288, -0.5902, 0, 18, 0)
+light_color = Color(1, 0.9777408, 0.8455882, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+
+[node name="Environment" parent="." instance=ExtResource("6")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.55, -55.65, 0)
+
+[node name="EnvironmentCOL" parent="." instance=ExtResource("7")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.55, -55.65, 0)
+visible = false
+
+[node name="Ground" type="CSGBox3D" parent="."]
+visible = false
+size = Vector3(44, 0.4, 32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+use_collision = true
+material = SubResource("MatGround")
+
+[node name="LevelManager" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Path1" type="Node3D" parent="LevelManager"]
+script = ExtResource("3")
+
+[node name="N0" type="Marker3D" parent="LevelManager/Path1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.958, 0.5, -28.138)
+
+[node name="N1" type="Marker3D" parent="LevelManager/Path1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.35, 12.4)
+
+[node name="N2" type="Marker3D" parent="LevelManager/Path1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.96, -1.65, 11.85)
+
+[node name="N3" type="Marker3D" parent="LevelManager/Path1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.04, -3.41, 2.41)
+
+[node name="HomeBase" parent="." instance=ExtResource("8")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -29.04, -3.4, 2.41)
+
+[node name="EndHexMarker" type="Node3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -29.04, -3.2, 2.41)
+script = ExtResource("9")
+
+[node name="PlacementGrid" type="Node3D" parent="."]
+[node name="AreaA" type="StaticBody3D" parent="PlacementGrid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.44, 4, -5.06)
+script = ExtResource("5")
+GridWidth = 5
+GridHeight = 3
+CellSize = 2.0
+[node name="AreaB" type="StaticBody3D" parent="PlacementGrid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.36, 2, -16.98)
+script = ExtResource("5")
+GridWidth = 4
+GridHeight = 7
+CellSize = 2.0
+[node name="AreaC" type="StaticBody3D" parent="PlacementGrid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.47, 0.04, -2.98)
+script = ExtResource("5")
+GridWidth = 5
+GridHeight = 8
+CellSize = 2.0
+
+[node name="GameCamera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.66, 0, -0.59)
+script = ExtResource("4")
+MinX = -25.0
+MaxX = 12.0
+MinZ = -32.0
+MaxZ = 10.0
+AuthoredCameraOffset = Vector3(7.73, 23.78, 0)
+
+[node name="Camera3D" type="Camera3D" parent="GameCamera"]
+current = true
+fov = 55.0
+
+[node name="Level03_Enviro01" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro02" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro03" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro04" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro05" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro06" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro07" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro08" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Enviro09" parent="Environment"]
+surface_material_override/0 = SubResource("MatEnv3")
+
+[node name="Level03_Road01" parent="Environment"]
+surface_material_override/0 = SubResource("MatRoad3")
+
+[node name="Level03_Road05" parent="Environment"]
+surface_material_override/0 = SubResource("MatRoad3")
+
+[node name="Level03_Road07" parent="Environment"]
+surface_material_override/0 = SubResource("MatRoad3")
+
+[editable path="Environment"]
+

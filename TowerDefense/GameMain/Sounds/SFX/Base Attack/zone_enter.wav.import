@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b0ej2l2652nas"
+path="res://.godot/imported/zone_enter.wav-c97ca4dce5471f9d8b071ce445d69210.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/Base Attack/zone_enter.wav"
+dest_files=["res://.godot/imported/zone_enter.wav-c97ca4dce5471f9d8b071ce445d69210.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

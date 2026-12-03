@@ -1,0 +1,37 @@
+{
+  "$schema": "https://mimo.xiaomi.com/mimocode/config.json",
+  "mcp": {
+    "godot-mcp": {
+      "type": "local",
+      "command": [
+        "/Users/young40/.workbuddy/binaries/node/versions/22.22.2-3/bin/node",
+        "/Users/young40/.workbuddy/binaries/node/workspace/node_modules/godot-mcp-runtime/dist/index.js"
+      ],
+      "enabled": true,
+      "timeout": 30000,
+      "environment": {
+        "GODOT_PATH": "/Users/young40/Godot/Editors/4.7.2-stable-mono/Godot_mono.app/Contents/MacOS/Godot"
+      }
+    },
+    "unity-mcp": {
+      "type": "local",
+      "command": [
+        "/opt/homebrew/bin/uv",
+        "run",
+        "--project",
+        "/Users/young40/Work/Unity/libs/unity-mcp/Server",
+        "mcp-for-unity",
+        "--transport",
+        "stdio",
+        "--default-instance",
+        "TowerDefense-GameFramework-Demo"
+      ],
+      "enabled": true,
+      "timeout": 30000,
+      "environment": {
+        "UNITY_MCP_SKIP_STARTUP_CONNECT": "1",
+        "UNITY_MCP_TELEMETRY_ENABLED": "0"
+      }
+    }
+  }
+}

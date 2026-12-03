@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dpf821nsq8mev"
+path="res://.godot/imported/MG 13.wav-64423eb78627a1d467f52c10f77cbdfb.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/Towers/MachineGun/MG 13.wav"
+dest_files=["res://.godot/imported/MG 13.wav-64423eb78627a1d467f52c10f77cbdfb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

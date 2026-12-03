@@ -6,3 +6,11 @@
 	path = StarForce/addons
 	url = https://github.com/young40/SheFu.git
 	branch = addons
+[submodule "TowerDefense/Shefu"]
+	path = TowerDefense/Shefu
+	url = https://github.com/young40/SheFu.git
+	branch = runtime
+[submodule "TowerDefense/addons"]
+	path = TowerDefense/addons
+	url = https://github.com/young40/SheFu.git
+	branch = addons

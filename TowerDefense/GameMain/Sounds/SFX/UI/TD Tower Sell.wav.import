@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://w86byypct5i3"
+path="res://.godot/imported/TD Tower Sell.wav-d6e341cd1165c278c9c271d4c55fff09.sample"
+
+[deps]
+
+source_file="res://GameMain/Sounds/SFX/UI/TD Tower Sell.wav"
+dest_files=["res://.godot/imported/TD Tower Sell.wav-d6e341cd1165c278c9c271d4c55fff09.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

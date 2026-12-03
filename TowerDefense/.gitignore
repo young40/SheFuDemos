@@ -1,0 +1,30 @@
+# Godot
+.godot/
+*.tmp
+export.cfg
+export_presets.cfg
+
+# .NET / C#
+bin/
+obj/
+*.csproj
+*.csproj.old
+*.sln
+.vs/
+.idea/
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reference clone (local only)
+_ref_*/
+.godotlauncher
+.mcp/
+
+# Hot-update build artifacts (tools/build_update_server.py output; regenerable)
+/tools/remote/
+/tools/remote_base/
+/GameFrameworkList.dat
+/GameFrameworkVersion.dat

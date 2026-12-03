@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Dictionaries>
+  <Dictionary Language="English">
+    <String Key="TOWER DEFENSE" Value="TOWER DEFENSE" />
+    <String Key="LEVEL SELECT" Value="LEVEL SELECT" />
+    <String Key="OPTIONS" Value="OPTIONS" />
+    <String Key="QUIT" Value="QUIT" />
+    <String Key="MUSIC VOLUME" Value="MUSIC VOLUME" />
+    <String Key="SFX VOLUME" Value="SFX VOLUME" />
+    <String Key="UI VOLUME" Value="UI VOLUME" />
+    <String Key="LANGUAGES" Value="LANGUAGES" />
+    <String Key="CHINESE SIMPLIFIED" Value="CHINESE SIMPLIFIED" />
+    <String Key="CHINESE TRADITIONAL" Value="CHINESE TRADITIONAL" />
+    <String Key="ENGLISH" Value="ENGLISH" />
+    <String Key="CHANGE LANGUAGE NEED RESTART" Value="CHANGE LANGUAGE NEED RESTART" />
+    <String Key="Confirm" Value="Confirm" />
+    <String Key="Cancel" Value="Cancel" />
+    <String Key="Level1" Value="Level 1" />
+    <String Key="Level2" Value="Level 2" />
+    <String Key="Level3" Value="Level 3" />
+    <String Key="Level4" Value="Level 4" />
+    <String Key="Level5" Value="Level 5" />
+    <String Key="Level 1 Des" Value="Don't allow enemies to rush through" />
+    <String Key="Level 2 Des" Value="Create mazes to slow enemies" />
+    <String Key="Level 3 Des" Value="Take advantage of choke points" />
+    <String Key="Level 4 Des" Value="Protect the long mountain pass" />
+    <String Key="Level 5 Des" Value="Guard both paths from enemies" />
+    <String Key="WAVE" Value="WAVE" />
+    <String Key="START WAVE" Value="START WAVE" />
+    <String Key="MAIN MENU" Value="MAIN MENU" />
+    <String Key="RESTART" Value="RESTART" />
+    <String Key="UPGRADE" Value="UPGRADE" />
+    <String Key="SELL" Value="SELL" />
+    <String Key="Level Complete" Value="{0} COMPLETE!" />
+    <String Key="Level Failed" Value="{0} FAILED!" />
+    <String Key="NEXT LEVEL" Value="NEXT LEVEL" />
+    <String Key="Assault Cannon" Value="Assault Cannon" />
+    <String Key="Rocket Platform" Value="Rocket Platform" />
+    <String Key="Plasma Lance" Value="Plasma Lance" />
+    <String Key="Energy Pylon" Value="Energy Pylon" />
+    <String Key="EMP Generator" Value="EMP Generator" />
+    <String Key="Missile Array" Value="Missile Array" />
+    <String Key="Assault Cannon Des 1" Value="Tier 1 - High fire rate, low damage" />
+    <String Key="Assault Cannon Des 2" Value="Tier 2 - High fire rate, low damage" />
+    <String Key="Assault Cannon Des 3" Value="Tier 3 - High fire rate, low damage" />
+    <String Key="Rocket Platform Des 1" Value="Tier 1 - High AoE damage on ground enemies only" />
+    <String Key="Rocket Platform Des 2" Value="Tier 2 - High AoE damage on ground enemies only" />
+    <String Key="Rocket Platform Des 3" Value="Tier 3 - High AoE damage on ground enemies only" />
+    <String Key="Plasma Lance Des 1" Value="Tier 1 - Long range, high damage, slow fire rate" />
+    <String Key="Plasma Lance Des 2" Value="Tier 2 - Long range, high damage, slow fire rate" />
+    <String Key="Plasma Lance Des 3" Value="Tier 3 - Long range, high damage, slow fire rate" />
+    <String Key="Energy Pylon Des 1" Value="Tier 1 - Generates energy" />
+    <String Key="Energy Pylon Des 2" Value="Tier 2 - Generates energy" />
+    <String Key="Energy Pylon Des 3" Value="Tier 3 - Generates energy" />
+    <String Key="EMP Generator Des 1" Value="Tier 1 - Slows nearby enemies down" />
+    <String Key="EMP Generator Des 2" Value="Tier 2 - Slows nearby enemies down" />
+    <String Key="EMP Generator Des 3" Value="Tier 3 - Slows nearby enemies down" />
+    <String Key="Missile Array Des 1" Value="Self destructs after firing a missile barrage" />
+    <String Key="Assault Cannon Upgrade Des 1" Value="+ fire rate" />
+    <String Key="Assault Cannon Upgrade Des 2" Value="+ fire rate and range" />
+    <String Key="Rocket Platform Upgrade Des 1" Value="+ range and damage" />
+    <String Key="Rocket Platform Upgrade Des 2" Value="+ range and damage" />
+    <String Key="Plasma Lance Upgrade Des 1" Value="+ range and damage" />
+    <String Key="Plasma Lance Upgrade Des 2" Value="+ range and damage" />
+    <String Key="Energy Pylon Upgrade Des 1" Value="+ energy production" />
+    <String Key="Energy Pylon Upgrade Des 2" Value="+ energy production" />
+    <String Key="EMP Generator Upgrade Des 1" Value="+ slow" />
+    <String Key="EMP Generator Upgrade Des 2" Value="+ slow and range" />
+    <String Key="ForceUpdate.Title" Value="FORCE UPDATE" />
+    <String Key="ForceUpdate.Message" Value="Current version is too old. Do you want to update it?" />
+    <String Key="ForceUpdate.UpdateButton" Value="Update" />
+    <String Key="ForceUpdate.QuitButton" Value="Quick" />
+    <String Key="Download" Value="Download" />
+  </Dictionary>
+  <Dictionary Language="ChineseSimplified">
+    <String Key="TOWER DEFENSE" Value="塔防" />
+    <String Key="LEVEL SELECT" Value="选择关卡" />
+    <String Key="OPTIONS" Value="设置" />
+    <String Key="QUIT" Value="退出" />
+    <String Key="MUSIC VOLUME" Value="音乐音量" />
+    <String Key="SFX VOLUME" Value="特效音量" />
+    <String Key="UI VOLUME" Value="界面音量" />
+    <String Key="LANGUAGES" Value="语言" />
+    <String Key="CHINESE SIMPLIFIED" Value="简体中文" />
+    <String Key="CHINESE TRADITIONAL" Value="繁体中文" />
+    <String Key="ENGLISH" Value="英语" />
+    <String Key="CHANGE LANGUAGE NEED RESTART" Value="更改语言需要重启游戏" />
+    <String Key="Confirm" Value="确认" />
+    <String Key="Cancel" Value="取消" />
+    <String Key="Level1" Value="第一关" />
+    <String Key="Level2" Value="第二关" />
+    <String Key="Level3" Value="第三关" />
+    <String Key="Level4" Value="第四关" />
+    <String Key="Level5" Value="第五关" />
+    <String Key="Level 1 Des" Value="别让敌人冲过去" />
+    <String Key="Level 2 Des" Value="制造迷宫来减缓敌人" />
+    <String Key="Level 3 Des" Value="利用瓶颈优势" />
+    <String Key="Level 4 Des" Value="保护长山" />
+    <String Key="Level 5 Des" Value="防御两路" />
+    <String Key="Assault Cannon" Value="突击加农炮" />
+    <String Key="Rocket Platform" Value="火箭" />
+    <String Key="Plasma Lance" Value="等离子喷枪" />
+    <String Key="Energy Pylon" Value="能量塔" />
+    <String Key="EMP Generator" Value="电磁脉冲发生器" />
+    <String Key="Missile Array" Value="导弹阵列" />
+    <String Key="WAVE" Value="波次" />
+    <String Key="START WAVE" Value="开始" />
+    <String Key="MAIN MENU" Value="主菜单" />
+    <String Key="RESTART" Value="重新开始" />
+    <String Key="UPGRADE" Value="升级" />
+    <String Key="SELL" Value="出售" />
+    <String Key="Level Complete" Value="{0} 完成!" />
+    <String Key="Level Failed" Value="{0} 失败!" />
+    <String Key="NEXT LEVEL" Value="下一关" />
+    <String Key="Assault Cannon Des 1" Value="等级 1 - 高射速，低伤害" />
+    <String Key="Assault Cannon Des 2" Value="等级 2 - 高射速，低伤害" />
+    <String Key="Assault Cannon Des 3" Value="等级 3 - 高射速，低伤害" />
+    <String Key="Rocket Platform Des 1" Value="等级 1 - 高AOE伤害（仅对地面敌人）" />
+    <String Key="Rocket Platform Des 2" Value="等级 2 - 高AOE伤害（仅对地面敌人）" />
+    <String Key="Rocket Platform Des 3" Value="等级 3 - 高AOE伤害（仅对地面敌人）" />
+    <String Key="Plasma Lance Des 1" Value="等级 1 - 大范围，高伤害，低射速" />
+    <String Key="Plasma Lance Des 2" Value="等级 2 - 大范围，高伤害，低射速" />
+    <String Key="Plasma Lance Des 3" Value="等级 3 - 大范围，高伤害，低射速" />
+    <String Key="Energy Pylon Des 1" Value="等级 1 - 生产能量" />
+    <String Key="Energy Pylon Des 2" Value="等级 2 - 生产能量" />
+    <String Key="Energy Pylon Des 3" Value="等级 3 - 生产能量" />
+    <String Key="EMP Generator Des 1" Value="等级 1 - 使附近敌人减速" />
+    <String Key="EMP Generator Des 2" Value="等级 2 - 使附近敌人减速" />
+    <String Key="EMP Generator Des 3" Value="等级 3 - 使附近敌人减速" />
+    <String Key="Missile Array Des 1" Value="发射一轮导弹后自毁" />
+    <String Key="Assault Cannon Upgrade Des 1" Value="+ 射速" />
+    <String Key="Assault Cannon Upgrade Des 2" Value="+ 射速和范围" />
+    <String Key="Rocket Platform Upgrade Des 1" Value="+ 范围和伤害" />
+    <String Key="Rocket Platform Upgrade Des 2" Value="+ 范围和伤害" />
+    <String Key="Plasma Lance Upgrade Des 1" Value="+ 范围和伤害" />
+    <String Key="Plasma Lance Upgrade Des 2" Value="+ 范围和伤害" />
+    <String Key="Energy Pylon Upgrade Des 1" Value="+ 能量产生" />
+    <String Key="Energy Pylon Upgrade Des 2" Value="+ 能量产生" />
+    <String Key="EMP Generator Upgrade Des 1" Value="+ 减速率" />
+    <String Key="EMP Generator Upgrade Des 2" Value="+ 减速率和范围" />
+    <String Key="ForceUpdate.Title" Value="强制更新" />
+    <String Key="ForceUpdate.Message" Value="当前游戏版本过旧，是否前往更新？" />
+    <String Key="ForceUpdate.UpdateButton" Value="更新" />
+    <String Key="ForceUpdate.QuitButton" Value="退出" />
+    <String Key="Download" Value="下载" />
+  </Dictionary>
+  <Dictionary Language="ChineseTraditional">
+    <String Key="TOWER DEFENSE" Value="塔防" />
+    <String Key="LEVEL SELECT" Value="選擇關卡" />
+    <String Key="OPTIONS" Value="設置" />
+    <String Key="QUIT" Value="退出" />
+    <String Key="MUSIC VOLUME" Value="音樂音量" />
+    <String Key="SFX VOLUME" Value="特效音量" />
+    <String Key="UI VOLUME" Value="界面音量" />
+    <String Key="LANGUAGES" Value="語言" />
+    <String Key="CHINESE SIMPLIFIED" Value="簡體中文" />
+    <String Key="CHINESE TRADITIONAL" Value="繁體中文" />
+    <String Key="ENGLISH" Value="英語" />
+    <String Key="CHANGE LANGUAGE NEED RESTART" Value="更改語言需要重啟遊戲" />
+    <String Key="Confirm" Value="確認" />
+    <String Key="Cancel" Value="取消" />
+    <String Key="Level1" Value="第壹關" />
+    <String Key="Level2" Value="第二關" />
+    <String Key="Level3" Value="第三關" />
+    <String Key="Level4" Value="第四關" />
+    <String Key="Level5" Value="第五關" />
+    <String Key="Level 1 Des" Value="別讓敵人沖過去" />
+    <String Key="Level 2 Des" Value="制造迷宮來減緩敵人" />
+    <String Key="Level 3 Des" Value="利用瓶頸優勢" />
+    <String Key="Level 4 Des" Value="保護長山" />
+    <String Key="Level 5 Des" Value="防禦兩路" />
+    <String Key="Assault Cannon" Value="突擊加農炮" />
+    <String Key="Rocket Platform" Value="火箭" />
+    <String Key="Plasma Lance" Value="等離子噴槍" />
+    <String Key="Energy Pylon" Value="能量塔" />
+    <String Key="EMP Generator" Value="電磁脈沖發生器" />
+    <String Key="Missile Array" Value="導彈陣列" />
+    <String Key="WAVE" Value="波次" />
+    <String Key="START WAVE" Value="開始" />
+    <String Key="MAIN MENU" Value="主菜單" />
+    <String Key="RESTART" Value="重新開始" />
+    <String Key="UPGRADE" Value="升級" />
+    <String Key="SELL" Value="出售" />
+    <String Key="Level Complete" Value="{0} 完成!" />
+    <String Key="Level Failed" Value="{0} 失敗!" />
+    <String Key="NEXT LEVEL" Value="下壹關" />
+    <String Key="Assault Cannon Des 1" Value="等級 1 - 高射速，低傷害" />
+    <String Key="Assault Cannon Des 2" Value="等級 2 - 高射速，低傷害" />
+    <String Key="Assault Cannon Des 3" Value="等級 3 - 高射速，低傷害" />
+    <String Key="Rocket Platform Des 1" Value="等級 1 - 高AOE傷害（僅對地面敵人）" />
+    <String Key="Rocket Platform Des 2" Value="等級 2 - 高AOE傷害（僅對地面敵人）" />
+    <String Key="Rocket Platform Des 3" Value="等級 3 - 高AOE傷害（僅對地面敵人）" />
+    <String Key="Plasma Lance Des 1" Value="等級 1 - 大範圍，高傷害，低射速" />
+    <String Key="Plasma Lance Des 2" Value="等級 2 - 大範圍，高傷害，低射速" />
+    <String Key="Plasma Lance Des 3" Value="等級 3 - 大範圍，高傷害，低射速" />
+    <String Key="Energy Pylon Des 1" Value="等級 1 - 生產能量" />
+    <String Key="Energy Pylon Des 2" Value="等級 2 - 生產能量" />
+    <String Key="Energy Pylon Des 3" Value="等級 3 - 生產能量" />
+    <String Key="EMP Generator Des 1" Value="等級 1 - 使附近敵人減速" />
+    <String Key="EMP Generator Des 2" Value="等級 2 - 使附近敵人減速" />
+    <String Key="EMP Generator Des 3" Value="等級 3 - 使附近敵人減速" />
+    <String Key="Missile Array Des 1" Value="發射壹輪導彈後自毀" />
+    <String Key="Assault Cannon Upgrade Des 1" Value="+ 射速" />
+    <String Key="Assault Cannon Upgrade Des 2" Value="+ 射速和範圍" />
+    <String Key="Rocket Platform Upgrade Des 1" Value="+ 範圍和傷害" />
+    <String Key="Rocket Platform Upgrade Des 2" Value="+ 範圍和傷害" />
+    <String Key="Plasma Lance Upgrade Des 1" Value="+ 範圍和傷害" />
+    <String Key="Plasma Lance Upgrade Des 2" Value="+ 範圍和傷害" />
+    <String Key="Energy Pylon Upgrade Des 1" Value="+ 能量產生" />
+    <String Key="Energy Pylon Upgrade Des 2" Value="+ 能量產生" />
+    <String Key="EMP Generator Upgrade Des 1" Value="+ 減速率" />
+    <String Key="EMP Generator Upgrade Des 2" Value="+ 減速率和範圍" />
+    <String Key="ForceUpdate.Title" Value="強制更新" />
+    <String Key="ForceUpdate.Message" Value="當前遊戲版本過舊，是否前往更新？" />
+    <String Key="ForceUpdate.UpdateButton" Value="更新" />
+    <String Key="ForceUpdate.QuitButton" Value="退出" />
+    <String Key="Download" Value="下載" />
+  </Dictionary>
+</Dictionaries>

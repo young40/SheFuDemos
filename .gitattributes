@@ -1,1 +1,9 @@
 StarForce/GameMain/Music/music_about.wav filter=lfs diff=lfs merge=lfs -text
+
+# TowerDefense demo — 原始美术/字体/音乐（均 >10MB，避免仓库膨胀）
+TowerDefense/**/*.tif filter=lfs diff=lfs merge=lfs -text
+TowerDefense/**/*.tiff filter=lfs diff=lfs merge=lfs -text
+TowerDefense/**/*.tga filter=lfs diff=lfs merge=lfs -text
+TowerDefense/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+TowerDefense/**/*.ttc filter=lfs diff=lfs merge=lfs -text
+TowerDefense/**/*.wav filter=lfs diff=lfs merge=lfs -text
