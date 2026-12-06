@@ -96,8 +96,24 @@ namespace Flower.Procedure
             currentSpeedKbPerSec = 0f;
 
             Log.Info("Updating resources, {0} to download...", HotUpdateContext.UpdateCount);
-            GameEntry.Resource.UpdateResources(OnUpdateComplete);
+
+            // 对标 Unity 原版 ProcedureUpdateResources：启动期只更新基础包组 "0"，
+            // 关卡组（1~5）留到玩家点击关卡卡片时按需下载。
+            // 注意 L1 会把所有资源同时放进空名默认组，故不能用无参 UpdateResources()（那会全量下载）。
+            // 若清单未配置组 "0"（兼容旧的无分组热更），回退到全量更新。
+            if (GameEntry.Resource.HasResourceGroup(BaseResourceGroup))
+            {
+                Log.Info("Updating base resource group '{0}' only (level groups are on-demand).", BaseResourceGroup);
+                GameEntry.Resource.UpdateResources(BaseResourceGroup, OnUpdateComplete);
+            }
+            else
+            {
+                Log.Warning("Resource group '{0}' not found; falling back to full update.", BaseResourceGroup);
+                GameEntry.Resource.UpdateResources(OnUpdateComplete);
+            }
         }
+
+        private const string BaseResourceGroup = "0";
 
         private void OnUpdateComplete(Shefu.Resource.IResourceGroup resourceGroup, bool result)
         {

@@ -1,5 +1,7 @@
 using Godot;
 using Shefu;
+using Shefu.Event;
+using Shefu.Resource;
 using Flower.Data;
 
 namespace Flower
@@ -25,6 +27,14 @@ namespace Flower
         private bool selected;
         private static Texture2D starFull;
         private static Texture2D starEmpty;
+
+        // 分包下载（对齐 Unity ItemLevelSelectionButton）：关卡资源组未就绪时显示下载态。
+        private ColorRect downloadMask;
+        private Label downloadLabel;
+        private bool groupUpdating;
+        private bool eventsSubscribed;
+
+        private static readonly Color DownloadMaskColor = new Color(0.05f, 0.08f, 0.14f, 0.62f);
 
         private static readonly Color CardFill = new Color(0.91f, 0.92f, 0.93f, 0.96f);
         private static readonly Color CardFillSelected = new Color(0.72f, 0.82f, 0.93f, 0.96f);
@@ -134,6 +144,33 @@ namespace Flower
 
             button.Pressed += OnButtonClick;
             EnsureStarTextures();
+
+            // 分包下载遮罩：覆盖整卡，默认隐藏。层级置于按钮之上以拦截点击显示下载态。
+            downloadMask = new ColorRect
+            {
+                Name = "DownloadMask",
+                Color = DownloadMaskColor,
+                MouseFilter = MouseFilterEnum.Ignore,
+                Visible = false,
+            };
+            downloadMask.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+            AddChild(downloadMask);
+
+            downloadLabel = new Label
+            {
+                Name = "DownloadLabel",
+                Text = "DOWNLOAD",
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                MouseFilter = MouseFilterEnum.Ignore,
+                Visible = false,
+            };
+            downloadLabel.SetAnchorsAndOffsetsPreset(LayoutPreset.Center);
+            downloadLabel.CustomMinimumSize = new Vector2(220, 44);
+            downloadLabel.AddThemeFontSizeOverride("font_size", 34);
+            downloadLabel.AddThemeColorOverride("font_color", new Color(1f, 1f, 1f, 1f));
+            AddChild(downloadLabel);
+
             QueueRedraw();
         }
 
@@ -288,6 +325,92 @@ namespace Flower
 
             // Unity parity: no default selected tint on cards.
             SetSelected(false);
+
+            RefreshDownloadState();
+        }
+
+        /// <summary>
+        /// 分包下载：查询关卡资源组的就绪状态，决定显示 PLAY 还是 DOWNLOAD 态。
+        /// 编辑器 / Package 模式下 L1 未装配升级器，恒视为就绪。
+        /// </summary>
+        private void RefreshDownloadState()
+        {
+            IResourceGroup group = GetResourceGroup();
+            bool ready = group == null || group.Ready;
+
+            if (downloadMask != null)
+            {
+                downloadMask.Visible = !ready;
+            }
+            if (downloadLabel != null)
+            {
+                downloadLabel.Visible = !ready;
+                downloadLabel.Text = groupUpdating ? "DOWNLOADING..." : "DOWNLOAD";
+            }
+            if (playLabel != null)
+            {
+                playLabel.Visible = ready;
+            }
+
+            if (!ready && group != null)
+            {
+                SubscribeUpdateEvents();
+                float progress = group.Progress;
+                if (groupUpdating && downloadLabel != null)
+                {
+                    downloadLabel.Text = string.Format("DOWNLOADING {0:P0}", progress);
+                }
+            }
+        }
+
+        private IResourceGroup GetResourceGroup()
+        {
+            if (levelData == null || string.IsNullOrEmpty(levelData.ResourceGroupName))
+            {
+                return null;
+            }
+            if (GameEntry.Resource == null)
+            {
+                return null;
+            }
+            return GameEntry.Resource.GetResourceGroup(levelData.ResourceGroupName);
+        }
+
+        private void SubscribeUpdateEvents()
+        {
+            if (eventsSubscribed)
+            {
+                return;
+            }
+            GameEntry.Event.Subscribe(Shefu.Runtime.ResourceUpdateChangedEventArgs.EventId, OnResourceUpdateChanged);
+            GameEntry.Event.Subscribe(Shefu.Runtime.ResourceUpdateSuccessEventArgs.EventId, OnResourceUpdateSuccess);
+            eventsSubscribed = true;
+        }
+
+        private void UnsubscribeUpdateEvents()
+        {
+            if (!eventsSubscribed)
+            {
+                return;
+            }
+            GameEntry.Event.Unsubscribe(Shefu.Runtime.ResourceUpdateChangedEventArgs.EventId, OnResourceUpdateChanged);
+            GameEntry.Event.Unsubscribe(Shefu.Runtime.ResourceUpdateSuccessEventArgs.EventId, OnResourceUpdateSuccess);
+            eventsSubscribed = false;
+        }
+
+        private void OnResourceUpdateChanged(object sender, GameEventArgs e)
+        {
+            IResourceGroup group = GetResourceGroup();
+            if (groupUpdating && group != null && downloadLabel != null)
+            {
+                downloadLabel.Text = string.Format("DOWNLOADING {0:P0}", group.Progress);
+            }
+        }
+
+        private void OnResourceUpdateSuccess(object sender, GameEventArgs e)
+        {
+            // 任意资源下载成功都刷新一次进度显示；组就绪态由 RefreshDownloadState 复核。
+            RefreshDownloadState();
         }
 
         public override void OnHide(object userData)
@@ -297,6 +420,8 @@ namespace Flower
                 button.Pressed -= OnButtonClick;
             }
 
+            UnsubscribeUpdateEvents();
+            groupUpdating = false;
             levelData = null;
             base.OnHide(userData);
         }
@@ -305,6 +430,45 @@ namespace Flower
         {
             if (levelData == null)
             {
+                return;
+            }
+
+            IResourceGroup group = GetResourceGroup();
+            if (group != null && !group.Ready)
+            {
+                // 组未就绪：对齐 Unity —— 点击触发按需下载，不进关；同刻只允许一个组下载。
+                if (groupUpdating)
+                {
+                    return;
+                }
+                IResourceGroup updating = GameEntry.Resource.UpdatingResourceGroup;
+                if (updating != null && updating.Name != group.Name)
+                {
+                    Log.Warning("Resource group '{0}' is updating; please wait.", updating.Name);
+                    return;
+                }
+
+                groupUpdating = true;
+                SubscribeUpdateEvents();
+                if (downloadLabel != null)
+                {
+                    downloadLabel.Text = "DOWNLOADING...";
+                }
+                string groupName = group.Name;
+                Log.Info("Updating resource group '{0}' for level {1}...", groupName, levelData.Id.ToString());
+                GameEntry.Resource.UpdateResources(groupName, (updatedGroup, result) =>
+                {
+                    groupUpdating = false;
+                    if (result)
+                    {
+                        Log.Info("Resource group '{0}' ready.", groupName);
+                    }
+                    else
+                    {
+                        Log.Error("Resource group '{0}' update failed.", groupName);
+                    }
+                    RefreshDownloadState();
+                });
                 return;
             }
 

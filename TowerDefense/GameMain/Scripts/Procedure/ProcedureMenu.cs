@@ -29,6 +29,24 @@ namespace Flower.Procedure
             GameEntry.Sound.PlayMusic(EnumSound.MenuBGM);
 
             GD.Print("[TowerDefense] ProcedureMenu.OnEnter — menu form opened");
+
+            // 对标验证钩子：TD_GROUP_PROBE=1 时 dump 资源组状态并模拟点击关卡卡片触发分包下载。
+            if (GroupDownloadProbe.Enabled)
+            {
+                DataLevel dataLevel = GameEntry.Data.GetData<DataLevel>();
+                System.Collections.Generic.List<string> groupNames = new System.Collections.Generic.List<string>();
+                if (dataLevel != null)
+                {
+                    foreach (LevelData level in dataLevel.GetAllLevelData())
+                    {
+                        if (level != null && !string.IsNullOrEmpty(level.ResourceGroupName))
+                        {
+                            groupNames.Add(level.ResourceGroupName);
+                        }
+                    }
+                }
+                GroupDownloadProbe.Run(groupNames.ToArray());
+            }
         }
 
         protected internal override void OnUpdate(IFsm<IProcedureManager> procedureOwner, float elapseSeconds, float realElapseSeconds)

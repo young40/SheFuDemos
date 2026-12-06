@@ -87,8 +87,12 @@ def crc32_hex8(data: bytes) -> str:
 
 # ---------------- 清单主体 ----------------
 
-def build_gfu_body(applicable_game_version: str, internal_resource_version: int, resources) -> bytes:
-    """UpdatableVersionList 主体。resources: (name, variant, extension, load_type, length, hash, clen, chash, asset_indexes[])"""
+def build_gfu_body(applicable_game_version: str, internal_resource_version: int, resources, resource_groups=None) -> bytes:
+    """UpdatableVersionList 主体。
+
+    resources: (name, variant, extension, load_type, length, hash, clen, chash, asset_indexes[])
+    resource_groups: [(group_name, [resource_index, ...]), ...]；None/空表示全部落默认组（count=0）。
+    """
     body = bytearray()
     body += w_str(applicable_game_version)
     body += w_i32(internal_resource_version)
@@ -109,10 +113,49 @@ def build_gfu_body(applicable_game_version: str, internal_resource_version: int,
         body += w_i32(chash)
         body += w_int_array(asset_indexes)
 
-    # fileSystems（count=0）与 resourceGroups（count=0，全部资源落入运行期默认组）
+    # fileSystems（本工具不使用文件系统打包，count=0）
     body += w_i32(0)  # fileSystemCount
-    body += w_i32(0)  # resourceGroupCount
+
+    # resourceGroups：资源组分包下载的核心。每组 name + 资源在 resources 中的索引数组。
+    groups = resource_groups or []
+    body += w_i32(len(groups))  # resourceGroupCount
+    for group_name, resource_indexes in groups:
+        body += w_str(group_name)
+        body += w_int_array(resource_indexes)
     return bytes(body)
+
+
+def load_group_map(path: str, rel_index: dict) -> list:
+    """读取 --group-map JSON：{"资源相对路径": ["组名", ...]}。
+
+    返回 [(组名, [资源索引, ...]), ...]；资源路径按 '/' 归一化，与 gather_rels 一致。
+    未在 rel_index 中出现的路径会被忽略并告警。组名保持首次出现顺序。
+    """
+    import json
+    with open(path, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+    if not isinstance(raw, dict):
+        die("--group-map 顶层必须是 JSON 对象: " + path)
+
+    groups = {}
+    order = []
+    for rel, names in raw.items():
+        key = rel.replace(os.sep, "/")
+        if key not in rel_index:
+            print("warning: group-map entry not in build set (ignored): " + key)
+            continue
+        if isinstance(names, str):
+            names = [names]
+        for gname in names:
+            gname = str(gname)
+            if gname not in groups:
+                groups[gname] = []
+                order.append(gname)
+            groups[gname].append(rel_index[key])
+
+    result = [(gname, sorted(groups[gname])) for gname in order]
+    print("resource groups        : {0}".format(", ".join("{0}({1})".format(g, len(idx)) for g, idx in result) or "none"))
+    return result
 
 
 def build_gfr_body(resources) -> bytes:
@@ -191,8 +234,9 @@ def cmd_build(args):
     gfr_rows = []
     gfu_rows = []
     resource_files = []  # (server_relpath, payload_bytes)
+    rel_index = {}       # 归一化资源路径 -> gfu_rows 中的索引（供 --group-map 用）
 
-    for rel in rels:
+    for idx, rel in enumerate(rels):
         name, ext = split_name_ext(rel)
         if not ext:
             die("资源缺少扩展名，无法构造存储名: " + rel)
@@ -212,8 +256,12 @@ def cmd_build(args):
             chash = raw_hash
 
         gfu_rows.append((name, None, ext, args.load_type, raw_len, raw_hash, clen, chash, []))
+        rel_index[rel.replace(os.sep, "/")] = len(gfu_rows) - 1
         server_rel = "{0}.{1}.dat".format(name, crc32_hex8(content))
         resource_files.append((server_rel, payload))
+
+    # 资源组分包：从 --group-map 构造 GFU 的 resourceGroups 段
+    groups = load_group_map(args.group_map, rel_index) if args.group_map else []
 
     # 只读区基线清单 GFR
     if args.read_only_out:
@@ -224,7 +272,7 @@ def cmd_build(args):
         print("read-only list (GFR): {0}".format(ro_path))
 
     # 远端版本清单 GFU（gzip）
-    gfu_uncompressed = framed(MAGIC_GFU, build_gfu_body(args.game_version, args.internal_resource_version, gfu_rows))
+    gfu_uncompressed = framed(MAGIC_GFU, build_gfu_body(args.game_version, args.internal_resource_version, gfu_rows, groups))
     gfu_compressed = gzip.compress(gfu_uncompressed, 9, mtime=0)
     vl_hash_signed = crc32_signed(gfu_uncompressed)      # 用于远端文件名与 Version.txt
     vl_len = len(gfu_uncompressed)
@@ -331,13 +379,46 @@ def cmd_selftest(args):
     assert fs_count == 0 and group_count == 0, (fs_count, group_count)
     assert off == len(gfu), "trailing bytes"
 
+    # 带资源组的 round-trip：两个资源分到 "0"/"1" 组，验证 name + 索引数组写读自洽。
+    resources2 = [
+        ("Res/A", None, "txt", 0, 2, 1, 2, 1, []),
+        ("Res/B", None, "txt", 0, 3, 2, 3, 2, []),
+    ]
+    groups2 = [("0", [0]), ("1", [1]), ("shared", [0, 1])]
+    gfu2 = framed(MAGIC_GFU, build_gfu_body("0.1.0", 7, resources2, groups2))
+    o2 = 4
+    _, o2 = read_str(gfu2, o2)
+    _, o2 = read_i32(gfu2, o2)
+    _, o2 = read_i32(gfu2, o2)  # assetCount
+    rc2, o2 = read_i32(gfu2, o2)
+    assert rc2 == 2, rc2
+    for _ in range(rc2):
+        _, o2 = read_str(gfu2, o2)
+        _, o2 = read_nullable_str(gfu2, o2)
+        _, o2 = read_nullable_str(gfu2, o2)
+        _, o2 = read_u8(gfu2, o2)
+        for _ in range(4):
+            _, o2 = read_i32(gfu2, o2)
+        _, o2 = read_int_array(gfu2, o2)
+    fsc2, o2 = read_i32(gfu2, o2)
+    assert fsc2 == 0, fsc2
+    gc2, o2 = read_i32(gfu2, o2)
+    assert gc2 == 3, gc2
+    parsed_groups = []
+    for _ in range(gc2):
+        gname, o2 = read_str(gfu2, o2)
+        gidx, o2 = read_int_array(gfu2, o2)
+        parsed_groups.append((gname, gidx))
+    assert parsed_groups == groups2, (parsed_groups, groups2)
+    assert o2 == len(gfu2), "group round-trip trailing bytes"
+
     # GFR round-trip
     gfr = framed(MAGIC_GFR, build_gfr_body([("GameMain/DataTables/Probe", None, "txt", 0, 5, raw_hash)]))
     assert gfr[:4] == MAGIC_GFR + bytes([VERSION0])
     rc, o = read_i32(gfr, 4)
     assert rc == 1, rc
 
-    print("selftest ok: GFU/GFR round-trip parse clean (crc32_signed=%d, hex8=%s)" % (raw_hash, crc32_hex8(content)))
+    print("selftest ok: GFU/GFR round-trip parse clean (crc32_signed=%d, hex8=%s, group round-trip ok)" % (raw_hash, crc32_hex8(content)))
 
 
 def read_7bit(buf, offset):
@@ -399,6 +480,7 @@ def main():
     b.add_argument("--resources", nargs="*", default=[], help="显式资源相对路径")
     b.add_argument("--pattern", nargs="*", default=[], help="glob 模式（相对 base-dir，支持 **）")
     b.add_argument("--override", nargs="*", default=[], help="以 relpath=srcfile 覆盖某资源内容（不改 res://）")
+    b.add_argument("--group-map", default=None, help="JSON 文件：{资源相对路径: [组名,...]}，写入 GFU 的 resourceGroups 段（按关卡分包下载用）")
     b.add_argument("--game-version", default="0.1.0")
     b.add_argument("--internal-game-version", type=int, default=0)
     b.add_argument("--internal-resource-version", type=int, required=True)

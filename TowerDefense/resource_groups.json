@@ -1,0 +1,10 @@
+{
+  "GameMain/DataTables/Level.txt": ["0"],
+  "GameMain/DataTables/Wave.txt": ["0"],
+  "GameMain/DataTables/WaveElement.txt": ["0"],
+  "GameMain/Scenes/Level1.tscn": ["1"],
+  "GameMain/Scenes/Level2.tscn": ["2"],
+  "GameMain/Scenes/Level3.tscn": ["3"],
+  "GameMain/Scenes/Level4.tscn": ["4"],
+  "GameMain/Scenes/Level5.tscn": ["5"]
+}
