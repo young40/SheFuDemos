@@ -37,6 +37,7 @@ namespace Flower
             }
 
             GDPrint("[GROUP-PROBE] === begin ===");
+            GDPrint("[GROUP-PROBE] ResourceMode=" + GameEntry.Resource.ResourceMode);
             IResourceGroup[] all = GameEntry.Resource.GetAllResourceGroups();
             GDPrint("[GROUP-PROBE] resourceGroupCount=" + all.Length);
             foreach (IResourceGroup g in all)

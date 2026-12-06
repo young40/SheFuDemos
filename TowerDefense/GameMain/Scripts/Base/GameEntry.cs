@@ -55,7 +55,13 @@ namespace Flower
             AddComponent(new Shefu.Runtime.SceneComponent(), "Scene Component");
             AddComponent(new Shefu.Runtime.SoundComponent(), "Sound Component");
             Shefu.Runtime.ResourceComponent resourceComponent = new Shefu.Runtime.ResourceComponent();
-            if (HotUpdateSettings.UseUpdatableMode)
+            if (HotUpdateSettings.UseWhilePlayingMode)
+            {
+                // 边下边玩（对标 Unity L1 UpdatableWhilePlaying）：资源未就绪也允许加载，
+                // 由 ResourceLoader 在使用点按需拉取。仍走版本检查链获取更新前缀。
+                resourceComponent.SetUpdatableWhilePlayingMode(HotUpdateSettings.PlaceholderUpdatePrefixUri);
+            }
+            else if (HotUpdateSettings.UseUpdatableMode)
             {
                 // 热更模式必须在入树前声明（资源模式一次性）；真实更新前缀由
                 // ProcedureCheckVersion 拿到 VersionInfo 后覆盖（占位值见 HotUpdateSettings）。

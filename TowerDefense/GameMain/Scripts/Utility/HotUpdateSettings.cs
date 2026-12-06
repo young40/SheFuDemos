@@ -21,6 +21,13 @@ namespace Flower
         public static readonly bool UseUpdatableMode = !OS.HasFeature("editor") || HasCmdlineFlag("--hot-update");
 
         /// <summary>
+        /// 是否以"边下边玩"（UpdatableWhilePlaying）模式装配。
+        /// 命令行加 -- --while-playing 启用（同时要求 Updatable 前提成立）。
+        /// 对标 Unity L1：该模式下资源未就绪也允许加载，由 ResourceLoader 按需拉取。
+        /// </summary>
+        public static readonly bool UseWhilePlayingMode = HasCmdlineFlag("--while-playing");
+
+        /// <summary>
         /// SetUpdatableMode 需要一个非空占位 URI；真实更新前缀在
         /// ProcedureCheckVersion 拿到 VersionInfo 后通过 UpdatePrefixUri 覆盖。
         /// </summary>
