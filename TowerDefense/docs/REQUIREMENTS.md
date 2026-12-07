@@ -74,6 +74,8 @@ Git 管理；需求、决策、进度可查；构建与冒烟可重复。
 | F-PROC-05 | 热更完整链：CheckVersion → UpdateVersion → VerifyResources → CheckResources → UpdateResources（Updatable 模式） | Done |
 | F-PROC-06 | Updatable 为 opt-in：编辑器 / `--path .` 运行默认 Package（不联网）；`-- --hot-update` 启用热更链；`UIDownloadForm`/`UIUpdateResourceForm` 在热更中实时驱动进度 | Done |
 | F-PROC-07 | 更新工具链：`tools/build_update_server.py`（GFU/GFR 版本清单 + CRC32/gzip 分包 + 本地 HTTP 服务 + selftest）、`tools/hot_update_e2e.sh` 端到端验证 | Done |
+| F-PROC-08 | 资源组按需下载：`resource_groups.json` 组映射（组 0 基础 + 组 1–5 关卡场景）；`build_update_server.py --group-map` 产出 GFU resourceGroups 段；关卡卡片 `GetResourceGroup`/`UpdateResources(group)` 触发按需下载；`GroupDownloadProbe` 运行期探针 | Done（`subpackage_e2e.sh` / `subpackage_runtime_e2e.sh` 实跑 PASS） |
+| F-PROC-09 | 边下玩（UpdatableWhilePlaying）：`-- --while-playing` 装配 `ResourceMode=UpdatableWhilePlaying`，未就绪资源不阻塞加载；L2 新增 `ResourceComponent.HasResourceGroup`、`SetUpdatableWhilePlayingMode`（ADR-0009 Plan A / TASKS #9）；`build_release.sh` 发布脚本 | Done（`while_playing_e2e.sh` 实跑 PASS） |
 
 ### 4.2 数据与配置
 
@@ -244,3 +246,5 @@ Git 管理；需求、决策、进度可查；构建与冒烟可重复。
 | 2026-10-09 | K11 修复（PARITY §2.34）：Unity 场景 dump 权威 Grid/SinglePlacement 数据（原点=第一格中心语义 + dims/gridSize），中心补偿后按映射重摆 L3/L4/L5 共 34 个 Area（补齐漏摆的 11 个 SinglePlacement 六边形单塔位）；PlacementArea 新增 TileTexturePath/UnshadedTile 导出；新增 tools/check_grid_depth.gd（raycast 沉埋/悬空诊断）与 tools/fix_grids_l345.py；三关网格全部可见，冒烟通过（LESSONS §7.18） |
 | 2026-10-09 | K8 能量塔粒子特效深度对标（PARITY §2.35）：解析 Menu.unity + EnergyPylon_Level1/2/3.prefab 定位 9 项根因；新建 GameMain/Entities/Pfx 共享资源与 EnergyPylonPfx_Base/Pfx/MenuEnergyPylonPfx 三级继承场景；L1/L2/L3 战斗塔挂接并按 Unity 挂点（y=1.705/2.287/2.796、Rx=-90°）对齐；IntervalParticleSystemPlayer 支持手动 Trigger 与级联重启（等价 Play(withChildren=true)），pivot quad 运行时由 QuadMesh 数组构建；产出周期改数据驱动 1/EnergyRaiseRate（此前硬编码 1s，特效闪得快 5~10 倍）。⚠️ 实机反射复核推翻其中两条规格：Unity 发射体是 **Hemisphere** 而非 Sphere、Glow `maxNumParticles=1` 而非 10 颗——待修 |
 | 2026-10-10 | 引擎切到 Godot 4.8-dev7-mono（D-A9）：`project.godot` features 4.7→4.8，csproj 重生成为 `Godot.NET.Sdk/4.8.0-dev.7`；`dotnet build` 0 error、4.8 headless `--smoke-level=1` 通过（[Smoke] OK）；README / REQUIREMENTS / GODOT-MCP / PARITY §4 的编辑器路径与版本表述同步更新 |
+| 2026-12-06 | 资源组按需下载移植（hotupdate-subpackage 分支，对标 Unity ItemLevelSelectionButton）：`resource_groups.json` 组映射（组 0 基础 + 组 1–5 关卡场景）；`build_update_server.py` 新增 `--group-map`（GFU 产出 resourceGroups 段）；关卡卡片接 `GetResourceGroup`/`UpdateResources(group)` 按需下载；`GroupDownloadProbe` 运行期探针；新增 `tools/subpackage_e2e.sh`（离线清单验证）与 `tools/subpackage_runtime_e2e.sh`（运行期对标） |
+| 2026-12-07 | 边下玩模式 + 发布工具链：框架侧 L2 `ResourceComponent.HasResourceGroup`（Shefu submodule 47b1472）、`SetUpdatableWhilePlayingMode`（2e3fb8b，模式标志 bool→`ResourceMode?`，ADR-0009 Plan A / TASKS #9）；demo 侧 `HotUpdateSettings` 与 `--while-playing` 启动参数、`build_release.sh` 发布脚本、project.godot 导出配置；addons 清单检查器加资源组节（570aecf）；三个 e2e 脚本实跑全部 PASS（Godot 4.8-rc1-mono headless + 本地 HTTP 回环） |
